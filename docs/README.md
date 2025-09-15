@@ -1,28 +1,24 @@
 # SketchUp Extensions
 
-A handful of useful extensions for SketchUp 2017+.
+A helpful Open-Source Ext. for SketchUp
 
-- [Hide Back Faces](https://extensions.sketchup.com/extension/8ad8e708-fb59-4369-90a8-c3e847764b12/Hide%20Back%20Faces) (back-face culling)
+- [Hide Back Faces] back-face culling
 - State Machines
-- Exact Measurement (Windows only, WIP)
-- Fly Tool (Windows only, no longer in development)
-
-[install.ps1](https://github.com/vanjac/su-extensions/blob/master/install.ps1) can be used to install all plugins for SketchUp 2017 (you will need to restart SketchUp). You can modify the script if you have a different version.
-
+- Exact Measurement >> Windows only
+- Fly Tool >> Windows only
+  
 ## Hide Back Faces
 
 <img src="screenshot.png" width="495">
 
-Adds a toggle under the Extensions menu which hides the back sides of faces -- this is also known as "back-face culling." As you orbit/pan around the scene, faces will be continuously updated. This is especially useful for working with interior spaces, or previewing how a model will appear in game engines that render single-sided polygons. You can reverse faces (by right clicking and choosing "Reverse Faces") to flip which side is considered "front."
+This extension adds a toggle under the Extensions menu to hide the back sides of faces, also known as back-face culling. As you orbit or pan around the model, hidden faces update automatically. This is useful for working with interior spaces or previewing how models will appear in game engines that use single-sided polygons.
 
-Hide Back Faces only applies to untagged faces (aka "Layer 0"), and doesn't apply to groups or components unless you edit them. Selected faces will also be kept visible.
+Hide Back Faces applies only to untagged faces (Layer 0) and does not affect groups or components unless you edit them. Selected faces remain visible. The extension works by moving hidden faces to a separate, hidden tag, and they refresh when you move the camera or change your selection. If they get out of sync while using other tools, adjusting the camera will resync them.
 
-The extension works by moving all hidden faces to a separate, hidden tag. The faces are only updated when you move the camera or change selection. They may get out of sync while using other tools; just move the camera slightly to update.
-
-You can use Sketchup's shortcut preferences to attach a shortcut to the menu item. I recommend "Shift-K," which mirrors the "K" shortcut for viewing Back Edges. You may also find it useful to attach a shortcut to "Reverse Faces."
+You can assign a shortcut in SketchUp’s preferences to toggle this feature. A common choice is Shift+K, mirroring the K shortcut for back edges. Adding a shortcut for Reverse Faces can also be helpful.
 
 ### Known issues
 These are a result of the limitations of Ruby extensions.
-- If you undo a command while Hide Back Faces is enabled, it will temporarily pause to avoid clearing Redo commands. It resumes automatically when you make any other change.
-- Select All and box-select will only select visible faces. (Triple-clicking will select all connected faces, even hidden.)
-- It can be slow with large numbers of faces in a single object
+- Undo temporarily pauses Hide Back Faces to preserve Redo history, and it resumes automatically after the next change.
+- Select All and box-select only include visible faces, but triple-click still selects all connected faces (including hidden ones).
+- Large objects with many faces may cause slower performance.
