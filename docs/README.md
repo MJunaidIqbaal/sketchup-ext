@@ -2,7 +2,7 @@
 
 A helpful Open-Source Ext. for SketchUp
 
-- [Hide Back Faces](https://extensions.sketchup.com/extension/8ad8e708-fb59-4369-90a8-c3e847764b12/Hide%20Back%20Faces) (back-face culling)
+- [Hide Back Faces] back-face culling
 - State Machines
 - Exact Measurement >> Windows only
 - Fly Tool >> Windows only
